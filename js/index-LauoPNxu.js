@@ -1,3 +1,0 @@
-import{d as u,f as n,r as a,o as s,ar as i,as as c,au as p}from"./vue-vendor-UVPMjqwB.js";import{C as m}from"./htmlmixed-CYDClsae.js";import"./vue-BOPjp3I6.js";import{a as d}from"./index-5F4_NsGJ.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const C=u({components:{},setup(){const t=window.CodeMirror||m,e=n(null),o=a({tabSize:2,theme:"cobalt",lineNumbers:!0,line:!0});s(()=>{r()});function r(){t.fromTextArea(e.value,o)}return{textarea:e}}}),f={ref:"textarea"};function l(t,e,o,r,_,x){return c(),i("div",null,[p("textarea",f,`白日依山尽，黄河入海流。
-欲穷千里目，更上一层楼。
-        `,512)])}const b=d(C,[["render",l]]);export{b as default};

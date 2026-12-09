@@ -1,0 +1,1 @@
+import{d as o,aC as e,as as n}from"./vue-vendor-UVPMjqwB.js";import{B as r}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-oN9Zt5qr.js";const s=o({__name:"SubflowIcon",setup(t){return(c,a)=>(n(),e(r,{icon:"hugeicons:flow",color:"#fd9d2f"}))}});export{s as p};

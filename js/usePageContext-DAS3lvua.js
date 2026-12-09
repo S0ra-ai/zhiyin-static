@@ -1,0 +1,1 @@
+import{l as o,m as r}from"./index-DDOho-sc.js";import"./vue-vendor-UVPMjqwB.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const t=Symbol();function u(e){return o(e,t,{native:!0})}function c(){return r(t)}export{u as createPageContext,c as usePageContext};

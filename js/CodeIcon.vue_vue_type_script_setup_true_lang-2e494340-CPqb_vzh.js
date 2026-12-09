@@ -1,0 +1,1 @@
+import{d as o,aC as e,as as t}from"./vue-vendor-UVPMjqwB.js";import{B as n}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-oN9Zt5qr.js";const s=o({__name:"CodeIcon",setup(r){return(c,a)=>(t(),e(n,{icon:"mdi:code",color:"#33c9ff","stroke-width":.5}))}});export{s as p};

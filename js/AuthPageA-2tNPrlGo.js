@@ -1,0 +1,1 @@
+import{d as e,ar as t,as as o}from"./vue-vendor-UVPMjqwB.js";import{a}from"./index-DDOho-sc.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const s=e({}),r={class:"m-10 auth-page"};function c(n,p,_,d,u,i){return o(),t("div",r," Super 角色可见 ")}const $=a(s,[["render",c],["__scopeId","data-v-250ead22"]]);export{$ as default};

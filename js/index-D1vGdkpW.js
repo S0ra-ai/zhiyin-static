@@ -1,1 +1,0 @@
-import{X as u,a7 as e,w as a}from"./index-5F4_NsGJ.js";import{d as i}from"./vue-vendor-UVPMjqwB.js";const m=i({name:"Authority",props:{value:{type:[Number,Array,String],default:""}},setup(n,{slots:t}){const{hasPermission:o}=u();function s(){const{value:r}=n;return r?o(r)?e(t):null:e(t)}return()=>s()}}),l=a(m);export{l as A};
