@@ -1,0 +1,1 @@
+import{d as o,aC as r,as as e}from"./vue-vendor-UVPMjqwB.js";import{B as t}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-B8k3vChD.js";const f=o({__name:"SwitchIcon",setup(n){return(a,c)=>(e(),r(t,{icon:"f7:arrow-branch",color:"#33c9ff",rotate:90,strokeWidth:2}))}});export{f as i};

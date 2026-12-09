@@ -1,1 +1,0 @@
-import{d as e,aC as o,as as r}from"./vue-vendor-UVPMjqwB.js";import{B as a}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-GyezMERM.js";const m=e({__name:"ReplyIcon",setup(n){return(c,p)=>(r(),o(a,{icon:"lucide:message-square-reply",color:"#12c499"}))}});export{m as a};

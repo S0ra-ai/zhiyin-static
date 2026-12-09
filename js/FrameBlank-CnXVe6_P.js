@@ -1,0 +1,1 @@
+import{d as e,ar as a,as as o}from"./vue-vendor-UVPMjqwB.js";import{a as r}from"./index-C9eyVUyA.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const t=e({name:"FrameBlank"});function n(s,c,m,p,i,f){return o(),a("div")}const u=r(t,[["render",n]]);export{u as default};

@@ -1,0 +1,1 @@
+import{d as o,aC as e,as as r}from"./vue-vendor-UVPMjqwB.js";import{B as n}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-B8k3vChD.js";const p=o({__name:"LLMIcon",setup(c){return(t,a)=>(r(),e(n,{icon:"lucide:brain",color:"#12c499"}))}});export{p as m};
