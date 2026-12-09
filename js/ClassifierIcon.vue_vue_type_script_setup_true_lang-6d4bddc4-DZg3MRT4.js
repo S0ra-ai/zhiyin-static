@@ -1,1 +1,0 @@
-import{d as o,aC as e,as as r}from"./vue-vendor-UVPMjqwB.js";import{B as a}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-oN9Zt5qr.js";const l=o({__name:"ClassifierIcon",setup(c){return(i,n)=>(r(),e(a,{icon:"mingcute:classify-3-fill",color:"#12c499"}))}});export{l as a};

@@ -1,0 +1,1 @@
+import{cQ as i,l as r}from"./index-DLCjGJcd.js";import"./vue-vendor-UVPMjqwB.js";const m=Symbol(),a="openpopmodal";function u(o){const n=i();function t(e){o(e)}n.on(a,t),c({onlineEmitter:n})}function c(o){return r(o,m,{readonly:!1,native:!0})}export{u};
