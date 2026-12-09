@@ -1,0 +1,1 @@
+import{d as o,aC as e,as as a}from"./vue-vendor-UVPMjqwB.js";import{B as r}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-CvMLu4ow.js";const s=o({__name:"StartIcon",setup(t){return(n,c)=>(a(),e(r,{icon:"tabler:home",color:"#4aa8ff"}))}});export{s as p};

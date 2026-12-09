@@ -1,1 +1,0 @@
-import{k as o}from"./vue-vendor-UVPMjqwB.js";import{c as r}from"./index-C9eyVUyA.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";function a({text:t}){return t?o(r,{icon:"ant-design:"+t},null):""}export{a as getButtonIconRender};

@@ -1,0 +1,1 @@
+import{m as r}from"./cgform.data-0ca62d09-6jPjoAgt.js";function n(o){let e={};if(o.extConfigJson)try{e=JSON.parse(o.extConfigJson)}catch(t){}return Object.assign({},r,e,{isDesForm:o.isDesForm||"N",desFormCode:o.desFormCode||""})}export{n as i};
