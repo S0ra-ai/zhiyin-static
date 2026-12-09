@@ -1,0 +1,1 @@
+const d=new Map,n=new Map,r=new Map,i=class s extends Array{clear(){this.splice(0,this.length)}add(e){this.push(e)}addDivider(){this.push(s.DIVIDER)}isDivider(e){return e===s.DIVIDER}};i.DIVIDER="divider";let t=i;const a=new t;export{n as a,a as n,d as r,r as t};

@@ -1,0 +1,1 @@
+import{d as o,ar as a,as as s,F as n,aD as p,av as r}from"./vue-vendor-UVPMjqwB.js";const l={style:{color:"#666666"}},d=o({__name:"VarListShow",props:{vars:{type:Array,required:!0}},setup(t){return(i,m)=>(s(!0),a(n,null,p(t.vars,e=>(s(),a("p",l,r(e.field)+"<"+r(e.type)+"> "+r(e.name),1))),256))}});export{d as u};

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数智人资 · 统一智能体管理平台</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f4f7fb; color: #1f2937; }
+    .wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at 20% 20%, #e8f1ff 0, #f4f7fb 42%, #eef5ff 100%); }
+    .card { width: 420px; max-width: 100%; background: #fff; border-radius: 18px; box-shadow: 0 18px 50px rgba(15, 35, 95, .12); padding: 34px 34px 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .logo { width: 42px; height: 42px; border-radius: 12px; background: #1677ff; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 18px; letter-spacing: -1px; }
+    h1 { font-size: 20px; margin: 0; letter-spacing: .2px; }
+    .sub { color: #8a94a6; font-size: 12px; margin-top: 5px; }
+    label { display: block; font-size: 13px; color: #4b5563; margin: 14px 0 7px; }
+    input { width: 100%; height: 42px; border: 1px solid #d9e0ea; border-radius: 9px; padding: 0 12px; font-size: 14px; outline: none; transition: border-color .15s, box-shadow .15s; }
+    input:focus { border-color: #1677ff; box-shadow: 0 0 0 3px rgba(22,119,255,.12); }
+    .captcha { display: flex; gap: 10px; align-items: center; }
+    .captcha input { flex: 1; }
+    .captcha img { width: 112px; height: 42px; border-radius: 8px; border: 1px solid #e5eaf2; cursor: pointer; object-fit: cover; background: #f6f8fb; }
+    button { width: 100%; height: 44px; margin-top: 20px; border: 0; border-radius: 9px; background: #1677ff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .msg { min-height: 20px; margin-top: 12px; font-size: 12px; color: #e5484d; text-align: center; }
+    .tip { margin-top: 16px; color: #9aa4b2; font-size: 11px; line-height: 1.7; text-align: center; }
+    .loading-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #1677ff; transition: width .4s ease; z-index: 9; }
+    @media (max-width: 480px) { .card { padding: 26px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="loading-bar" id="bar"></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">数智</div>
+        <div>
+          <h1>数智人资</h1>
+          <div class="sub">统一智能体管理平台</div>
+        </div>
+      </div>
+      <label>账号</label>
+      <input id="username" autocomplete="username" placeholder="请输入账号" value="admin" />
+      <label>密码</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+      <label>验证码</label>
+      <div class="captcha">
+        <input id="captcha" maxlength="6" placeholder="请输入验证码" />
+        <img id="captchaImg" alt="验证码" title="点击刷新" />
+      </div>
+      <button id="submit">登 录</button>
+      <div class="msg" id="msg"></div>
+      <div class="tip">首次加载会预取平台资源，请稍候。<br/>平台不内置模型，登录后在「模型供应商」配置。</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var API = '/jeecgboot';
+      var checkKey = '';
+      var cacheKey = '';
+      var prefetched = false;
+      var msg = document.getElementById('msg');
+      var bar = document.getElementById('bar');
+      var img = document.getElementById('captchaImg');
+      var button = document.getElementById('submit');
+
+      function findCacheKey() {
+        var keys = Object.keys(localStorage);
+        for (var i = 0; i < keys.length; i++) if (keys[i].indexOf('COMMON__LOCAL__KEY__') >= 0) return keys[i];
+        return '数智人资__PRODUCTION__3.8.3__COMMON__LOCAL__KEY__';
+      }
+
+      function existingToken() {
+        try {
+          var raw = localStorage.getItem(findCacheKey());
+          if (!raw) return null;
+          var cache = JSON.parse(raw);
+          var entry = cache && cache.value && cache.value.TOKEN__;
+          return entry && entry.value ? entry.value : null;
+        } catch (e) { return null; }
+      }
+
+      function setProgress(percent) { bar.style.width = Math.max(4, Math.min(100, percent)) + '%'; }
+
+      function prefetchApp() {
+        if (prefetched) return;
+        prefetched = true;
+        fetch('/index.html', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (text) {
+          var doc = new DOMParser().parseFromString(text, 'text/html');
+          var nodes = doc.querySelectorAll('script[src], link[rel="modulepreload"][href], link[rel="stylesheet"][href]');
+          var loaded = 0;
+          var total = nodes.length || 1;
+          for (var i = 0; i < nodes.length; i++) {
+            var node = nodes[i];
+            var url = node.getAttribute('src') || node.getAttribute('href');
+            if (!url || url.indexOf('/') !== 0) continue;
+            var link = document.createElement('link');
+            link.rel = node.tagName === 'LINK' && node.getAttribute('rel') === 'stylesheet' ? 'preload' : 'prefetch';
+            if (link.rel === 'preload') link.as = 'style';
+            link.href = url;
+            link.onload = link.onerror = function () { loaded += 1; setProgress(8 + 60 * loaded / total); };
+            document.head.appendChild(link);
+          }
+        }).catch(function () {});
+      }
+
+      function refreshCaptcha() {
+        checkKey = String(Date.now()) + Math.random().toString(36).slice(2, 7);
+        img.src = API + '/sys/randomImage/' + encodeURIComponent(checkKey) + '?t=' + Date.now();
+        document.getElementById('captcha').value = '';
+      }
+
+      function login() {
+        var username = document.getElementById('username').value.trim();
+        var password = document.getElementById('password').value;
+        var captcha = document.getElementById('captcha').value.trim();
+        if (!username || !password) { msg.textContent = '请输入账号和密码'; return; }
+        if (!captcha) { msg.textContent = '请输入验证码'; return; }
+        button.disabled = true;
+        msg.textContent = '登录中…';
+        fetch(API + '/sys/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: username, password: password, captcha: captcha, checkKey: checkKey })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (!data || data.success !== true || !data.result || !data.result.token) {
+            throw new Error((data && data.message) || '登录失败');
+          }
+          var token = data.result.token;
+          var tenantId = 1000;
+          if (data.result.tenantList && data.result.tenantList.length) tenantId = data.result.tenantList[0].id;
+          var key = findCacheKey();
+          var now = Date.now();
+          var alive = 604800000;
+          var cache = { value: {} };
+          try { cache = JSON.parse(localStorage.getItem(key) || '{"value":{}}'); } catch (e) { cache = { value: {} }; }
+          if (!cache.value) cache.value = {};
+          function entry(value) { return { value: value, alive: alive, time: now, timeoutId: 0 }; }
+          cache.value.TOKEN__ = entry(token);
+          cache.value.TENANT_ID = entry(tenantId);
+          cache.value['LOGIN_INFO__'] = entry({ tenantId: tenantId, username: username });
+          localStorage.setItem(key, JSON.stringify(cache));
+          setProgress(100);
+          msg.textContent = '登录成功，正在进入平台…';
+          window.location.href = '/zhiyin/studio/app-plaza';
+        }).catch(function (error) {
+          button.disabled = false;
+          msg.textContent = (error && error.message) || '登录失败';
+          refreshCaptcha();
+        });
+      }
+
+      document.getElementById('captchaImg').addEventListener('click', refreshCaptcha);
+      button.addEventListener('click', login);
+      document.getElementById('captcha').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+      document.getElementById('password').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+
+      var token = existingToken();
+      if (token) {
+        setProgress(10);
+        msg.textContent = '检测到登录状态，正在进入平台…';
+        prefetchApp();
+        window.location.href = '/zhiyin/studio/app-plaza';
+        return;
+      }
+      setProgress(8);
+      refreshCaptcha();
+      prefetchApp();
+      setProgress(16);
+    })();
+  </script>
+</body>
+</html>

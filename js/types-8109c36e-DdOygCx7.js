@@ -1,0 +1,1 @@
+var a=(e=>(e.START="start",e.END="end",e.LLM="llm",e.SWITCH="switch",e.CLASSIFIER="classifier",e.KNOWLEDGE="knowledge",e.CODE="code",e.SUBFLOW="subflow",e.ENHANCE_JAVA="enhanceJava",e.HTTP="http",e.REPLY="reply",e))(a||{});export{a};
