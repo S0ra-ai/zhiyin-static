@@ -1,0 +1,1 @@
+import{b7 as l,j as t}from"./index-5F4_NsGJ.js";const{uploadUrl:e=""}=l();function a(o,u){return t.uploadFile({url:e,onUploadProgress:u},o)}function n(o,u){return t.uploadFile({url:`${e}/sys/common/upload`,onUploadProgress:u},o,{isReturnResponse:!0})}export{n as a,a as u};

@@ -1,1 +1,0 @@
-import{d as o,aC as e,as as n}from"./vue-vendor-UVPMjqwB.js";import{B as r}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-DHRUyVJP.js";const d=o({__name:"KnowledgeIcon",setup(a){return(t,c)=>(n(),e(r,{icon:"garden:knowledge-base-26",color:"#4165d7"}))}});export{d as p};

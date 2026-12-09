@@ -1,0 +1,1 @@
+import{d as o,aC as e,as as n}from"./vue-vendor-UVPMjqwB.js";import{B as r}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-D93eNX0q.js";const s=o({__name:"EndIcon",setup(t){return(a,c)=>(n(),e(r,{icon:"ic:round-stop",color:"#ee4a4a"}))}});export{s as m};

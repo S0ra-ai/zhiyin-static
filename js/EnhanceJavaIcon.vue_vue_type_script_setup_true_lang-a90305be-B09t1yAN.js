@@ -1,0 +1,1 @@
+import{d as o,aC as a,as as e}from"./vue-vendor-UVPMjqwB.js";import{B as n}from"./NodeIcon.vue_vue_type_style_index_0_lang-c146d57a-D93eNX0q.js";const m=o({__name:"EnhanceJavaIcon",setup(t){return(r,c)=>(e(),a(n,{icon:"ant-design:java-outlined",color:"#33c9ff","stroke-width":32}))}});export{m as s};
