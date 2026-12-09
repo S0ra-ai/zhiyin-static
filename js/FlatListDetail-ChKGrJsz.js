@@ -1,1 +1,0 @@
-import{d as t,ar as e,as as o}from"./vue-vendor-UVPMjqwB.js";import{a as r}from"./index-DLCjGJcd.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const a=t({});function n(s,c,p,i,u,m){return o(),e("div",null," 平级详情页 ")}const E=r(a,[["render",n]]);export{E as default};

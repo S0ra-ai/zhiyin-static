@@ -1,1 +1,0 @@
-import{d as e,ar as o,as as t}from"./vue-vendor-UVPMjqwB.js";import{ai as r}from"./index-DLCjGJcd.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const c=e({__name:"index",setup(n){return r().getToken,(a,m)=>(t(),o("div",null,"这里是你的登录页面"))}});export{c as default};

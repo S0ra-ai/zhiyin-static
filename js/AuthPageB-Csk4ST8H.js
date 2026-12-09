@@ -1,1 +1,0 @@
-import{d as t,ar as e,as as o}from"./vue-vendor-UVPMjqwB.js";import{a}from"./index-DLCjGJcd.js";import"./antd-vue-vendor-COdAjsu4.js";import"./vxe-table-vendor-v8UHONSO.js";const s=t({}),r={class:"m-10 auth-page"};function c(n,p,_,d,i,m){return o(),e("div",r," Test 角色可见 ")}const $=a(s,[["render",c],["__scopeId","data-v-7c387798"]]);export{$ as default};
